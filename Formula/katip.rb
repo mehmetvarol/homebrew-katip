@@ -4,7 +4,12 @@ class Katip < Formula
   license "MIT"
   head "https://github.com/mehmetvarol/katip.git", branch: "main"
 
-  depends_on xcode: ["15.0", :build]
+  # Tam Xcode DEĞİL — sadece Command Line Tools yeterli (yerelde doğrulandı:
+  # DEVELOPER_DIR=/Library/Developer/CommandLineTools ile hem swift build hem
+  # tam brew install --HEAD döngüsü sorunsuz geçti). WhisperKit modelleri
+  # ÖNCEDEN derlenmiş .mlmodelc olarak Hugging Face'ten iniyor, yerelde
+  # CoreML derleyicisi çalışmıyor — tam Xcode'un (10+ GB) sunduğu hiçbir
+  # şeye ihtiyaç yok. `depends_on xcode:` gereksiz bir kurulum engeliydi.
   depends_on macos: :sonoma
 
   # Not: henüz kararlı bir sürüm etiketi (url/sha256) yok — bilerek. Katip
