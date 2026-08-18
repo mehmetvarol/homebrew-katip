@@ -34,8 +34,16 @@ class Katip < Formula
     <<~EOS
       Katip.app kuruldu: #{opt_prefix}/Katip.app
 
-      Uygulamalar klasörüne bağlamak için:
-        ln -sf "#{opt_prefix}/Katip.app" /Applications/Katip.app
+      Uygulamalar klasörüne KOPYALAMAK için (sembolik bağlantı değil):
+        rm -rf /Applications/Katip.app && cp -R "#{opt_prefix}/Katip.app" /Applications/Katip.app
+
+      ⚠️  Neden kopya, sembolik bağlantı değil: Spotlight #{HOMEBREW_PREFIX} altını
+      indekslemiyor (yerelde doğrulandı — bir sembolik bağlantı "katip" aramasında
+      hiç çıkmıyordu). Bu adım brew install İÇİNDEN otomatikleştirilemiyor: Homebrew'un
+      kurulum sandbox'ı /Applications'a yazmayı reddediyor ("Operation not permitted",
+      yerelde doğrulandı) — Cask'lerin aksine Formula'ların böyle bir kanca (hook)
+      mekanizması yok. Yukarıdaki komutu HER "brew upgrade katip" sonrası tekrar
+      çalıştırman gerekiyor.
 
       ⚠️  Bu formül KAYNAKTAN DERLER ve Apple Developer Program üyeliği
       gerektirmez — ama bunun bir bedeli var: imza "ad-hoc" (kimliksiz).

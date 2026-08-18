@@ -12,7 +12,11 @@ gerekir. Detay: `brew info katip` çıktısındaki uyarılar.
 
 ```
 brew install --HEAD mehmetvarol/katip/katip
+rm -rf /Applications/Katip.app && cp -R "$(brew --prefix katip)/Katip.app" /Applications/Katip.app
 ```
+
+İkinci satır olmadan Katip Spotlight'ta çıkmaz (`brew`'un kurduğu yer indekslenmiyor).
+Her `brew upgrade katip` sonrası bu satırı tekrar çalıştır.
 
 ## How do I install these formulae?
 
